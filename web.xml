@@ -1,0 +1,100 @@
+<dwml version="1.0">
+  <category>current observations and forecast</category>
+
+  <head>
+    <product concise-name="dwmlByDay" operational-mode="official">
+      <title>NOAA's National Weather Service Forecast</title>
+      <field>meteorological</field>
+      <category>forecast</category>
+      <creation-date refresh-frequency="PT1H">
+        2026-06-28T13:00:00-04:00
+      </creation-date>
+    </product>
+
+    <source>
+      <more-information>
+        https://www.weather.gov/
+      </more-information>
+      <production-center>
+        National Weather Service
+      </production-center>
+    </source>
+  </head>
+
+  <data>
+    <location>
+      <location-key>point1</location-key>
+      <point latitude="41.5933" longitude="-72.7241"/>
+      <area-description>
+        Middletown, CT
+      </area-description>
+    </location>
+
+    <time-layout time-coordinate="local" summarization="12hourly">
+      <layout-key>k-p12h-n14-1</layout-key>
+
+      <start-valid-time period-name="Today">
+        2026-06-28T06:00:00-04:00
+      </start-valid-time>
+      <end-valid-time>
+        2026-06-28T18:00:00-04:00
+      </end-valid-time>
+
+      <start-valid-time period-name="Tonight">
+        2026-06-28T18:00:00-04:00
+      </start-valid-time>
+      <end-valid-time>
+        2026-06-29T06:00:00-04:00
+      </end-valid-time>
+    </time-layout>
+
+    <parameters applicable-location="point1">
+      <temperature type="maximum" units="Fahrenheit" time-layout="k-p24h-n7-1">
+        <name>Daily Maximum Temperature</name>
+        <value>84</value>
+        <value>82</value>
+        <value>79</value>
+      </temperature>
+
+      <temperature type="minimum" units="Fahrenheit" time-layout="k-p24h-n7-2">
+        <name>Daily Minimum Temperature</name>
+        <value>67</value>
+        <value>65</value>
+        <value>62</value>
+      </temperature>
+
+      <probability-of-precipitation type="12 hour" units="percent" time-layout="k-p12h-n14-1">
+        <name>12 Hourly Probability of Precipitation</name>
+        <value>20</value>
+        <value>30</value>
+        <value>40</value>
+      </probability-of-precipitation>
+
+      <weather time-layout="k-p12h-n14-1">
+        <name>Weather Type, Coverage, and Intensity</name>
+        <weather-conditions weather-summary="Partly Sunny"/>
+        <weather-conditions weather-summary="Chance Showers"/>
+      </weather>
+
+      <conditions-icon type="forecast-NWS" time-layout="k-p12h-n14-1">
+        <name>Conditions Icons</name>
+        <icon-link>
+          https://forecast.weather.gov/newimages/medium/few.png
+        </icon-link>
+        <icon-link>
+          https://forecast.weather.gov/newimages/medium/shra.png
+        </icon-link>
+      </conditions-icon>
+
+      <wordedForecast time-layout="k-p12h-n14-1" dataSource="product">
+        <name>Text Forecast</name>
+        <text>
+          Partly sunny, with a high near 84.
+        </text>
+        <text>
+          A chance of showers. Mostly cloudy, with a low around 67.
+        </text>
+      </wordedForecast>
+    </parameters>
+  </data>
+</dwml>
